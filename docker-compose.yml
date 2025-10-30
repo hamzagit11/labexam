@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  # Task Manager Application (using host MongoDB)
+  app:
+    build: .
+    container_name: task-manager-app
+    restart: unless-stopped
+    ports:
+      - "5001:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - MONGODB_URI=mongodb://host.docker.internal:27017/taskmanager
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
